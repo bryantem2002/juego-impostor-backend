@@ -332,4 +332,9 @@ socket.on('check_my_role_before_voting', (roomCode) => {
 
     socket.on('send_message', (d) => io.to(d.roomCode).emit('receive_message', { nickname: d.nickname, message: d.message }));
 });
-server.listen(3000);
+
+const PORT = process.env.PORT || 3000;
+
+server.listen(PORT, () => {
+    console.log("Servidor corriendo en el puerto", PORT);
+});
